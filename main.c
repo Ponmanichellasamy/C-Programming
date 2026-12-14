@@ -1,41 +1,38 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct employee
+struct book
 {
-    int id;
-    char name[20];
-    float salary;
+    char title[50];
+    char author[50];
+    float price;
 };
 int main()
 {
-    struct employee e[20];
-    int n;
-    printf("No.Of.Employees : ");
-    scanf("%d",&n);
+    struct book b[3];
     int i;
-    for(i=0;i<n;i++)
+    for(i=0;i<3;i++)
     {
-        printf("Enter details for employee %d : \n",i+1);
-        printf("Name of the employee : ");
-        scanf("%s",&e[i].name);
-        printf("ID : ");
-        scanf("%d",&e[i].id);
-        printf("Enter salary of %s : ",e[i].name);
-        scanf("%f",&e[i].salary);
+        printf("Enter details for book %d : \n",i+1);
+        printf("Title of the Book : ");
+        scanf("%s",&b[i].title);
+        printf("Name of the author : ");
+        scanf("%s",&b[i].author);
+        printf("Enter price of book : ");
+        scanf("%f",&b[i].price);
     }
-    int high=0;
-    for(i=1;i<n;i++)
+    int low=0;
+    for(i=1;i<3;i++)
     {
-        if(e[i].salary>e[high].salary)
+        if(b[i].price<b[low].price)
         {
-         high=i;
+         low=i;
         }
     }
-         printf("Employee With Highest Salary : \n");
-         printf("%s\n",e[high].name);
-         printf("ID : %d\n",e[high].id);
-         printf("salary : %.2f\n",e[high].salary);
+         printf("The Book With Lowest Price is : \n");
+         printf("%s\n",b[low].title);
+         printf("author : %s\n",b[low].author);
+         printf("Price : %.2f\n",b[low].price);
 
     return 0;
 }
