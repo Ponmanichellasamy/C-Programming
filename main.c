@@ -1,35 +1,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct student
+struct employee
 {
-    int rollno;
+    int id;
     char name[20];
-    float mark;
+    float salary;
 };
 int main()
 {
-    struct student s[5];
+    struct employee e[20];
+    int n;
+    printf("No.Of.Employees : ");
+    scanf("%d",&n);
     int i;
-    for(i=0;i<5;i++)
+    for(i=0;i<n;i++)
     {
-        printf("Enter details for student %d : \n",i+1);
-        printf("Name of the Student : ");
-        scanf("%s",&s[i].name);
-        printf("Roll no : ");
-        scanf("%d",&s[i].rollno);
-        printf("Enter mark of %s : ",s[i].name);
-        scanf("%f",&s[i].mark);
+        printf("Enter details for employee %d : \n",i+1);
+        printf("Name of the employee : ");
+        scanf("%s",&e[i].name);
+        printf("ID : ");
+        scanf("%d",&e[i].id);
+        printf("Enter salary of %s : ",e[i].name);
+        scanf("%f",&e[i].salary);
     }
-    for(i=0;i<5;i++)
+    int high=0;
+    for(i=1;i<n;i++)
     {
-        if(s[i].mark>80)
+        if(e[i].salary>e[high].salary)
         {
-         printf("The students got above 80 marks : \n");
-         printf("%s\n",s[i].name);
-         printf("roll no : %d\n",s[i].rollno);
-         printf("mark : %.2f\n",s[i].mark);
+         high=i;
         }
     }
+         printf("Employee With Highest Salary : \n");
+         printf("%s\n",e[high].name);
+         printf("ID : %d\n",e[high].id);
+         printf("salary : %.2f\n",e[high].salary);
+
     return 0;
 }
