@@ -2,41 +2,37 @@
 #include <stdlib.h>
 struct student
 {
-    int mark1;
-    int mark2;
-    int mark3;
-    int total;
-    float average;
-    char grade;
+    char name[30];
+    int rollno;
+    float mark;
 };
+struct address
+{
+    char street[20];
+    char city[20];
+    int pincode;
+    struct student stud;
+};
+
 int main()
 {
-    struct student s;
-    printf("Enter mark of three subjects : \n");
-    scanf("%d %d %d",&s.mark1,&s.mark2,&s.mark3);
-    s.total=s.mark1+s.mark2+s.mark3;
-    s.average=s.total/3.0;
-    if(s.average>=90)
-    {
-        s.grade='A';
-    }
-    else if(s.average>=80)
-    {
-        s.grade='B';
-    }
-    else if(s.average>=70)
-    {
-        s.grade='C';
-    }
-    else if(s.average>=60)
-    {
-        s.grade='D';
-    }
-    else{
-        s.grade='F';
-    }
-    printf("Total Marks : %d\n",s.total);
-    printf("Average Mark : %.2f\n",s.average);
-    printf("Grade : %c\n",s.grade);
+    struct address addr;
+    printf("Enter student name : ");
+    scanf("%s",&addr.stud.name);
+    printf("Enter roll no :");
+    scanf("%d",&addr.stud.rollno);
+    printf("Enter mark :");
+    scanf("%f",&addr.stud.mark);
+    printf("City of the student : ");
+    scanf("%s",addr.city);
+    printf("Enter street : ");
+    scanf(" %19[^\n]",addr.street);
+    printf("Enter pincode : ");
+    scanf("%d",&addr.pincode);
+    printf("____________STUDENT DETAILS____________\n");
+    printf("Name of the Student : %s\n",addr.stud.name);
+    printf("roll no : %d\n",addr.stud.rollno);
+    printf("Mark : %.2f\n",addr.stud.mark);
+    printf("Address : \nCity : %s\nStreet : %s\nPIN : %d",addr.city,addr.street,addr.pincode);
     return 0;
 }
