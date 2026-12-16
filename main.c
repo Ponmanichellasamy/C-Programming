@@ -1,32 +1,42 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-struct complex
+struct student
 {
-    float real;
-    float imaginary;
-};
-struct complex add(struct complex c1,struct complex c2)
-{
-    struct complex result;
-    result.real=c1.real+c2.real;
-    result.imaginary=c1.imaginary+c2.imaginary;
-    return result;
+    int mark1;
+    int mark2;
+    int mark3;
+    int total;
+    float average;
+    char grade;
 };
 int main()
 {
-    struct complex c1,c2,sum;
-    printf("Enter number for first complex number : \n");
-    printf("Enter Real Part : ");
-    scanf("%f",&c1.real);
-    printf("Enter Imaginary Part : ");
-    scanf("%f",&c1.imaginary);
-    printf("Enter number for second complex number : \n");
-    printf("Enter Real Part : ");
-    scanf("%f",&c2.real);
-    printf("Enter Imaginary Part : ");
-    scanf("%f",&c2.imaginary);
-    sum=add(c1,c2);
-    printf("sum = %.2f + %.2fi",sum.real,sum.imaginary);
+    struct student s;
+    printf("Enter mark of three subjects : \n");
+    scanf("%d %d %d",&s.mark1,&s.mark2,&s.mark3);
+    s.total=s.mark1+s.mark2+s.mark3;
+    s.average=s.total/3.0;
+    if(s.average>=90)
+    {
+        s.grade='A';
+    }
+    else if(s.average>=80)
+    {
+        s.grade='B';
+    }
+    else if(s.average>=70)
+    {
+        s.grade='C';
+    }
+    else if(s.average>=60)
+    {
+        s.grade='D';
+    }
+    else{
+        s.grade='F';
+    }
+    printf("Total Marks : %d\n",s.total);
+    printf("Average Mark : %.2f\n",s.average);
+    printf("Grade : %c\n",s.grade);
     return 0;
 }
