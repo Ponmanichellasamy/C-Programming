@@ -1,38 +1,32 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct book
+struct complex
 {
-    char title[50];
-    char author[50];
-    float price;
+    float real;
+    float imaginary;
+};
+struct complex add(struct complex c1,struct complex c2)
+{
+    struct complex result;
+    result.real=c1.real+c2.real;
+    result.imaginary=c1.imaginary+c2.imaginary;
+    return result;
 };
 int main()
 {
-    struct book b[3];
-    int i;
-    for(i=0;i<3;i++)
-    {
-        printf("Enter details for book %d : \n",i+1);
-        printf("Title of the Book : ");
-        scanf("%s",&b[i].title);
-        printf("Name of the author : ");
-        scanf("%s",&b[i].author);
-        printf("Enter price of book : ");
-        scanf("%f",&b[i].price);
-    }
-    int low=0;
-    for(i=1;i<3;i++)
-    {
-        if(b[i].price<b[low].price)
-        {
-         low=i;
-        }
-    }
-         printf("The Book With Lowest Price is : \n");
-         printf("%s\n",b[low].title);
-         printf("author : %s\n",b[low].author);
-         printf("Price : %.2f\n",b[low].price);
-
+    struct complex c1,c2,sum;
+    printf("Enter number for first complex number : \n");
+    printf("Enter Real Part : ");
+    scanf("%f",&c1.real);
+    printf("Enter Imaginary Part : ");
+    scanf("%f",&c1.imaginary);
+    printf("Enter number for second complex number : \n");
+    printf("Enter Real Part : ");
+    scanf("%f",&c2.real);
+    printf("Enter Imaginary Part : ");
+    scanf("%f",&c2.imaginary);
+    sum=add(c1,c2);
+    printf("sum = %.2f + %.2fi",sum.real,sum.imaginary);
     return 0;
 }
